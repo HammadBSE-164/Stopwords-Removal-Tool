@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopword Removal Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Stopword Removal Tool</h1>
+    <p class="subtitle">Remove common English words from your text.</p>
+
+    <!-- Input -->
+    <form method="post">
+      <textarea name="text" rows="6" placeholder="Type or paste your text here..." required>{{ text }}</textarea>
+      <div class="actions">
+        <button type="submit">Remove stopwords</button>
+        <a href="{{ url_for('home') }}">Clear</a>
+      </div>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <!-- Output -->
+    {% if result %}
+      <div class="stats">
+        <div><strong>{{ result.before }}</strong>Words before</div>
+        <div><strong>{{ result.after }}</strong>Words after</div>
+        <div><strong>{{ result.removed|length }}</strong>Removed</div>
+      </div>
+
+      <section>
+        <h2>Clean text</h2>
+        <p>{{ result.clean_text or "Every word was a stopword." }}</p>
+      </section>
+
+      {% for title, words in [("Removed stopwords", result.removed),
+                              ("Stemmed", result.stemmed),
+                              ("Lemmatized", result.lemmatized)] %}
+        <section>
+          <h2>{{ title }}</h2>
+          <div class="words">
+            {% for word in words %}<span>{{ word }}</span>{% else %}None{% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% endif %}
+  </main>
+</body>
+</html>
